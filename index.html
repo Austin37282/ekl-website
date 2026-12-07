@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,62 +7,199 @@
 <title>Elite Karma League</title>
 <style>
 :root{--bg:#090b10;--panel:#11151e;--panel2:#171d29;--line:#252d3b;--muted:#8e9aaf;--text:#f4f6fb;--accent:#d7b56d;--green:#54c69a;--red:#f17b7b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial}button,input{font:inherit}button{cursor:pointer}
-.shell{max-width:1240px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border:1px solid #806b42;border-radius:12px;display:grid;place-items:center;color:var(--accent);font-weight:900;letter-spacing:-2px}.brand h1{font-size:17px;letter-spacing:.12em;margin:0}.brand small{color:var(--muted);letter-spacing:.18em;font-size:10px}.season{color:var(--muted);font-size:12px;border:1px solid var(--line);border-radius:99px;padding:7px 11px}
-.nav{display:flex;gap:7px;overflow:auto;padding:7px;background:#0e121a;border:1px solid var(--line);border-radius:14px;margin-bottom:22px;scrollbar-width:none}.nav button{border:0;background:transparent;color:var(--muted);padding:9px 13px;border-radius:9px;white-space:nowrap;font-size:13px}.nav button.active{background:#252b37;color:#fff}
-h2{font-size:23px;margin:0 0 5px}h3{font-size:15px;margin:0 0 13px}.sub{color:var(--muted);margin:0 0 20px;font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.grid.two{grid-template-columns:repeat(2,1fr)}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.stat{font-size:27px;font-weight:750;letter-spacing:-1px}.label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.12em}.team{display:flex;align-items:center;gap:11px}.teamicon{width:37px;height:37px;border-radius:10px;background:var(--panel2);display:grid;place-items:center;font-weight:800;color:var(--accent);border:1px solid var(--line)}.team strong{display:block}.team small{color:var(--muted)}.split{display:flex;justify-content:space-between;align-items:center;gap:12px}.pill{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:4px 8px}.gold{color:var(--accent)}.muted{color:var(--muted)}.section{margin-top:17px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:500px}th,td{text-align:left;padding:12px 13px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em;background:#0f131b}tr:last-child td{border-bottom:0}.rank{color:var(--accent);font-weight:800}.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{background:#242b38;color:#f5f6fa;border:1px solid #333d4d;border-radius:9px;padding:9px 12px;font-size:12px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#17130a;font-weight:750}.btn:disabled{opacity:.45;cursor:not-allowed}.field{background:#0b0f16;border:1px solid var(--line);border-radius:9px;color:white;padding:10px;width:100%;margin:5px 0 12px}.fieldlabel{font-size:12px;color:var(--muted)}.teamselect{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.teamselect button{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:9px;padding:9px 12px}.teamselect button.active{border-color:var(--accent);color:var(--accent)}.notice{padding:12px 14px;border:1px solid #4c4028;background:#1c1912;color:#d9c18f;border-radius:11px;font-size:12px;margin-top:14px}.twoCol{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.footer{color:#657084;font-size:11px;text-align:center;margin:28px 0 8px}.hidden{display:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial}
+button,input{font:inherit}button{cursor:pointer}
+.shell{max-width:1240px;margin:auto;padding:24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:42px;height:42px;border:1px solid #806b42;border-radius:12px;display:grid;place-items:center;color:var(--accent);font-weight:900;letter-spacing:-2px}
+.brand h1{font-size:17px;letter-spacing:.12em;margin:0}
+.brand small{color:var(--muted);letter-spacing:.18em;font-size:10px}
+.season{color:var(--muted);font-size:12px;border:1px solid var(--line);border-radius:99px;padding:7px 11px}
+.nav{display:flex;gap:7px;overflow:auto;padding:7px;background:#0e121a;border:1px solid var(--line);border-radius:14px;margin-bottom:22px;scrollbar-width:none}
+.nav button{border:0;background:transparent;color:var(--muted);padding:9px 13px;border-radius:9px;white-space:nowrap;font-size:13px}
+.nav button.active{background:#252b37;color:#fff}
+h2{font-size:23px;margin:0 0 5px}h3{font-size:15px;margin:0 0 13px}
+.sub{color:var(--muted);margin:0 0 20px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}
+.stat{font-size:27px;font-weight:750;letter-spacing:-1px}
+.label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+.team{display:flex;align-items:center;gap:11px}
+.teamicon{width:37px;height:37px;border-radius:10px;background:var(--panel2);display:grid;place-items:center;font-weight:800;color:var(--accent);border:1px solid var(--line)}
+.team strong{display:block}.team small{color:var(--muted)}
+.split{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pill{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:4px 8px}
+.muted{color:var(--muted)}.section{margin-top:17px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th,td{text-align:left;padding:12px 13px;border-bottom:1px solid var(--line);font-size:13px}
+th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em;background:#0f131b}
+tr:last-child td{border-bottom:0}.rank{color:var(--accent);font-weight:800}
+.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}
+.btn{background:#242b38;color:#f5f6fa;border:1px solid #333d4d;border-radius:9px;padding:9px 12px;font-size:12px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#17130a;font-weight:750}
+.field{background:#0b0f16;border:1px solid var(--line);border-radius:9px;color:white;padding:10px;width:100%;margin:5px 0 12px}
+.fieldlabel{font-size:12px;color:var(--muted)}
+.teamselect{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.teamselect button{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:9px;padding:9px 12px}
+.teamselect button.active{border-color:var(--accent);color:var(--accent)}
+.notice{padding:12px 14px;border:1px solid #4c4028;background:#1c1912;color:#d9c18f;border-radius:11px;font-size:12px;margin-top:14px}
+.twoCol{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+.footer{color:#657084;font-size:11px;text-align:center;margin:28px 0 8px}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.twoCol{grid-template-columns:1fr}.shell{padding:15px}.top{align-items:flex-start}.brand h1{font-size:14px}}
 @media(max-width:430px){.grid{grid-template-columns:1fr 1fr}.stat{font-size:23px}.card{padding:13px}.season{font-size:10px}}
 </style>
 </head>
-<body><div class="shell">
-<header class="top"><div class="brand"><div class="mark">EKL</div><div><h1>ELITE KARMA LEAGUE</h1><small>THE OFFICIAL LEAGUE HUB</small></div></div><div class="season">SEASON 1 · 2026</div></header>
-<nav class="nav" id="nav"></nav><main id="app"></main><div class="footer">ELITE KARMA LEAGUE · SEASON 1</div>
+<body>
+<div class="shell">
+<header class="top">
+<div class="brand"><div class="mark">EKL</div><div><h1>ELITE KARMA LEAGUE</h1><small>THE OFFICIAL LEAGUE HUB</small></div></div>
+<div class="season">SEASON 1 · 2026</div>
+</header>
+<nav class="nav" id="nav"></nav>
+<main id="app"></main>
+<div class="footer">ELITE KARMA LEAGUE · SEASON 1</div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const teams=[
-{name:"Neegys",gm:"@rapzz",abbr:"N",color:"NEEGYS"},
-{name:"Crimson Comets",gm:"@bonnnn",abbr:"CC",color:"COMETS"},
-{name:"Wolves",gm:"@maxmeyer23",abbr:"W",color:"WOLVES"},
-{name:"Ducks",gm:"@prod",abbr:"D",color:"DUCKS"}
-];
-const pages=["Home","Standings","Schedule","Teams","Players","MVP Race","Stats","Awards Center","Hall of Fame","Draft Room","Transactions","Free Agents","Draft Capital","GM Login","Commissioner Admin"];
-let current="Home",selectedTeam="Ducks",loggedIn=null;
+const SUPABASE_URL = "https://jrdxllukezuqqvciyeun.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Cr3-Pv5InL7dnZzKGdf0oA_ZBhTeU0J";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+const pages = ["Home","Standings","Schedule","Teams","Players","MVP Race","Stats","Awards Center","Hall of Fame","Draft Room","Transactions","Free Agents","Draft Capital","GM Login","Commissioner Admin"];
+let current="Home",selectedTeam="Ducks",loggedIn=null,profile=null;
+let teams=[],players=[],games=[],picks=[],transactions=[],awards=[],draftSettings=null;
 const nav=document.getElementById("nav"),app=document.getElementById("app");
-function el(tag,cls,html){let x=document.createElement(tag);if(cls)x.className=cls;if(html!==undefined)x.innerHTML=html;return x}
-function card(html,cls="card"){return `<section class="${cls}">${html}</section>`}
-function teamHtml(t){return `<div class="team"><div class="teamicon">${t.abbr}</div><div><strong>${t.name}</strong><small>${t.gm}</small></div></div>`}
-function table(headers,rows){return `<div class="tablewrap"><table><thead><tr>${headers.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join(""):`<tr><td colspan="${headers.length}" class="empty">No data entered yet</td></tr>`}</tbody></table></div>`}
-function header(title,sub){return `<h2>${title}</h2><p class="sub">${sub}</p>`}
-function renderNav(){nav.innerHTML="";pages.forEach(p=>{let b=el("button",p===current?"active":"",p);b.onclick=()=>{current=p;render()};nav.append(b)})}
+
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function card(html,cls="card"){return `<section class="${cls}">${html}</section>`;}
+function header(title,sub){return `<h2>${title}</h2><p class="sub">${sub}</p>`;}
+function teamById(id){return teams.find(t=>t.id===id);}
+function teamName(id){return teamById(id)?.name||"Free Agent";}
+function teamHtml(t){return `<div class="team"><div class="teamicon">${esc(t.abbr||t.name?.slice(0,2)||"?")}</div><div><strong>${esc(t.name)}</strong><small>${esc(t.gm_username||"")}</small></div></div>`;}
+function table(headers,rows){return `<div class="tablewrap"><table><thead><tr>${headers.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${r.map(x=>`<td>${x??"—"}</td>`).join("")}</tr>`).join(""):`<tr><td colspan="${headers.length}" class="empty">No data entered yet</td></tr>`}</tbody></table></div>`;}
+function notice(msg){return `<div class="notice">${esc(msg)}</div>`;}
+function isCommissioner(){return profile?.role==="commissioner"&&profile?.username==="@prod";}
+
+async function loadData(){
+ const names=["teams","players","games","draft_picks","transactions","awards","draft_settings"];
+ const results=await Promise.all(names.map(name=>db.from(name).select("*")));
+ teams=results[0].data||[];
+ players=results[1].data||[];
+ games=results[2].data||[];
+ picks=results[3].data||[];
+ transactions=results[4].data||[];
+ awards=results[5].data||[];
+ draftSettings=(results[6].data||[]).find(x=>x.id===1)||null;
+ render();
+}
+async function loadProfile(user){
+ const {data,error}=await db.from("profiles").select("*").eq("id",user.id).single();
+ if(error)throw new Error("Your account is signed in, but its EKL profile is not set up. Ask commissioner @prod to check your profile.");
+ profile=data;loggedIn=user;
+}
+async function login(){
+ const email=document.getElementById("email")?.value.trim();
+ const password=document.getElementById("pass")?.value;
+ const msg=document.getElementById("loginmsg");
+ if(!email||!password){msg.textContent="Enter your email and password.";return;}
+ msg.textContent="Signing in…";
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){msg.textContent=error.message;return;}
+ try{await loadProfile(data.user);current="Home";await loadData();}
+ catch(e){msg.textContent=e.message;await db.auth.signOut();loggedIn=null;profile=null;}
+}
+async function logout(){await db.auth.signOut();loggedIn=null;profile=null;current="Home";render();}
+function renderNav(){
+ nav.innerHTML="";
+ pages.forEach(p=>{
+  const b=document.createElement("button");
+  b.className=p===current?"active":"";
+  b.textContent=p;
+  b.onclick=()=>{current=p;render();};
+  nav.append(b);
+ });
+}
 function render(){
-renderNav();let html="";
-if(current==="Home"){
-html=header("League Dashboard","Welcome to the official home of the Elite Karma League.")+
-`<div class="grid">
-${card(`<div class="label">Teams</div><div class="stat">4</div><div class="muted">Competing in Season 1</div>`)}
-${card(`<div class="label">Regular season games</div><div class="stat">12</div><div class="muted">Double round robin</div>`)}
-${card(`<div class="label">Playoff spots</div><div class="stat">2</div><div class="muted">Top two reach the championship</div>`)}
-${card(`<div class="label">Draft</div><div class="stat">6 <small style="font-size:13px">rounds</small></div><div class="muted">2-minute pick timer</div>`)}
-</div><div class="section twoCol"><div class="card"><div class="split"><h3>League Standings</h3><span class="pill">Season 1</span></div>${table(["Rank","Team","W","L"],teams.map((t,i)=>[`<span class="rank">${i+1}</span>`,t.name,"—","—"]))}</div><div class="card"><h3>League Teams</h3>${teams.map(t=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)">${teamHtml(t)}</div>`).join("")}</div></div><div class="notice">Commissioner @prod enters game scores and player Karma manually. Standings and stats update when league results are recorded.</div>`;
+ renderNav();
+ let html="";
+ const standings=[...teams].sort((a,b)=>(b.wins||0)-(a.wins||0)||(a.losses||0)-(b.losses||0));
+ if(current==="Home"){
+  html=header("League Dashboard","Welcome to the official home of the Elite Karma League.")+
+  `<div class="grid">
+  ${card(`<div class="label">Teams</div><div class="stat">${teams.length}</div><div class="muted">Competing in Season 1</div>`)}
+  ${card(`<div class="label">Regular season games</div><div class="stat">${games.length||12}</div><div class="muted">Double round robin</div>`)}
+  ${card(`<div class="label">Playoff spots</div><div class="stat">2</div><div class="muted">Top two reach the championship</div>`)}
+  ${card(`<div class="label">Draft</div><div class="stat">${draftSettings?.rounds??6} <small style="font-size:13px">rounds</small></div><div class="muted">${draftSettings?.is_active?"Draft active":"Not started"}</div>`)}
+  </div><div class="section twoCol"><div class="card"><div class="split"><h3>League Standings</h3><span class="pill">Season 1</span></div>
+  ${table(["Rank","Team","W","L"],standings.map((t,i)=>[`<span class="rank">${i+1}</span>`,esc(t.name),t.wins??0,t.losses??0]))}</div>
+  <div class="card"><h3>League Teams</h3>${teams.map(t=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)">${teamHtml(t)}</div>`).join("")}</div></div>
+  ${notice("League information is loaded from the EKL database. Commissioner @prod records official results and player statistics.")}`;
+ }
+ if(current==="Standings")html=header("Standings","Season 1 regular-season rankings.")+
+ card(table(["Rank","Team","GM","Wins","Losses","Win %"],standings.map((t,i)=>[`<b class="rank">${i+1}</b>`,esc(t.name),esc(t.gm_username),t.wins??0,t.losses??0,(t.wins||t.losses)?`${Math.round((t.wins||0)/((t.wins||0)+(t.losses||0))*100)}%`:"—"])));
+ if(current==="Schedule")html=header("Schedule","Each team plays every opponent twice · 12 total games.")+
+ card(table(["Game","Week","Home","Away","Result"],games.map((g,i)=>[i+1,g.week??"—",esc(teamName(g.home_team)),esc(teamName(g.away_team)),g.played?`${g.home_score}–${g.away_score}`:"Not played"])));
+ if(current==="Teams"){
+  const t=teams.find(x=>x.name===selectedTeam)||teams[0];
+  html=header("Team Profiles","Select a team to view its profile, roster, record, and history.")+
+  `<div class="teamselect">${teams.map(x=>`<button class="${t?.id===x.id?"active":""}" onclick="selectedTeam='${esc(x.name)}';render()">${esc(x.name)}</button>`).join("")}</div>`+
+  (t?`<div class="grid two"><div class="card">${teamHtml(t)}<div class="section grid"><div><div class="label">Record</div><div class="stat">${t.wins??0}–${t.losses??0}</div></div><div><div class="label">Total Karma</div><div class="stat">${t.total_karma??0}</div></div><div><div class="label">Avg. Ranking</div><div class="stat">${t.average_ranking??"—"}</div></div><div><div class="label">GM</div><strong>${esc(t.gm_username)}</strong></div></div></div><div class="card"><h3>Roster</h3>${table(["Player","Karma","Avg. Ranking","Games"],players.filter(p=>p.team_id===t.id).map(p=>[esc(p.name),p.karma??0,p.average_ranking??"—",p.total_games??0]))}</div></div>`:card(`<div class="empty">No teams have been loaded.</div>`));
+ }
+ if(current==="Players")html=header("Players","Player directory and individual player profiles.")+
+ card(table(["Player","Team","Total Karma","Avg. Ranking","Games"],players.map(p=>[esc(p.name),esc(teamName(p.team_id)),p.karma??0,p.average_ranking??"—",p.total_games??0])));
+ if(current==="MVP Race")html=header("MVP Race","Player rankings calculated using 80% average ranking and 20% total Karma.")+
+ card(table(["Player","Team","Avg. Ranking","Total Karma","MVP Score"],players.map(p=>[esc(p.name),esc(teamName(p.team_id)),p.average_ranking??"—",p.karma??0,"Pending normalization"])))+
+ notice("The MVP formula requires a consistent normalization scale for average ranking and Karma before scores can be calculated.");
+ if(current==="Stats")html=header("League Stats","Team and player performance leaders.")+
+ `<div class="grid two">${card("<h3>Team Stats</h3>"+table(["Team","Wins","Losses","Total Karma"],teams.map(t=>[esc(t.name),t.wins??0,t.losses??0,t.total_karma??0])))}${card("<h3>Player Leaders</h3>"+table(["Player","Team","Karma","Avg. Ranking"],[...players].sort((a,b)=>(b.karma||0)-(a.karma||0)).slice(0,10).map(p=>[esc(p.name),esc(teamName(p.team_id)),p.karma??0,p.average_ranking??"—"])))}</div>`;
+ if(current==="Awards Center")html=header("Awards Center","Season 1 honors and award tracking.")+
+ card(table(["Award","Winner","Team"],awards.map(a=>[esc(a.award_name),esc(players.find(p=>p.id===a.winner_player_id)?.name||"TBD"),esc(teamName(a.winner_team_id))])));
+ if(current==="Hall of Fame")html=header("Hall of Fame","Past champions and award winners.")+
+ card(table(["Season","Award","Winner","Team"],awards.map(a=>[a.season??1,esc(a.award_name),esc(players.find(p=>p.id===a.winner_player_id)?.name||"TBD"),esc(teamName(a.winner_team_id))])));
+ if(current==="Draft Room")html=header("Draft Room","Season 1 · Snake draft · 6 rounds · 2-minute pick timer.")+
+ `<div class="grid two">${card(`<h3>Draft Settings</h3><p class="muted">${(draftSettings?.rounds??6)*4} total picks · 4 teams · Snake order</p><p>Current pick: <b>${draftSettings?.current_pick??1}</b></p><p>Status: <b>${draftSettings?.is_active?"Active":"Not started"}</b></p><p class="muted">Round 2 reverses the order. Future seasons will have 3 rounds.</p>`)}${card("<h3>Draft Board</h3>"+table(["Pick","Round","Team","Player"],picks.map(p=>[p.pick_number,p.round,esc(teamName(p.team_id)),esc(players.find(x=>x.id===p.player_id)?.name||"Player")])) )}</div>`+
+ notice("The draft database is connected for viewing. The live pick controls, timer, pause/resume, and commissioner overrides still need to be added and tested.");
+ if(current==="Transactions")html=header("Transactions","League trade activity and roster moves.")+
+ card(table(["Date","Transaction","Team","Details","Status"],transactions.map(x=>[x.created_at?new Date(x.created_at).toLocaleDateString():"—",esc(x.type),esc(teamName(x.team_id)),esc(x.details),esc(x.status)])))+
+ notice("GMs can submit trade offers after the secure transaction workflow is added. Only commissioner @prod can approve or reject trades.");
+ if(current==="Free Agents")html=header("Free Agents","Available players who are not currently on a team.")+
+ card(table(["Player","Karma","Avg. Ranking","Status"],players.filter(p=>!p.team_id).map(p=>[esc(p.name),p.karma??0,p.average_ranking??"—","Available"])));
+ if(current==="Draft Capital")html=header("Draft Capital","Current and future draft picks by team.")+
+ card(table(["Team","Season 1 Picks","Future Drafts"],teams.map(t=>[esc(t.name),picks.filter(p=>p.team_id===t.id).length,"3 rounds per season"])));
+ if(current==="GM Login")html=header("GM Login","Sign in using the email address attached to your EKL account.")+
+ `<div class="grid two"><div class="card"><h3>GM Sign In</h3><label class="fieldlabel">Email</label><input class="field" id="email" type="email" autocomplete="username" placeholder="Your invited email address"><label class="fieldlabel">Password</label><input class="field" id="pass" type="password" autocomplete="current-password" placeholder="Password"><button class="btn primary" onclick="login()">Sign In</button><p id="loginmsg" class="muted" style="font-size:12px;margin-top:12px">Use the password you created from your Supabase invitation. Never share it with anyone.</p></div><div class="card"><h3>GM Accounts</h3>${teams.map(t=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)">${teamHtml(t)}</div>`).join("")}</div></div>`;
+ if(current==="Commissioner Admin")html=header("Commissioner Admin","League controls reserved for commissioner @prod.")+
+ (isCommissioner()?`<div class="notice">Signed in as commissioner @prod. Administrative write controls will be enabled in a later step after permission checks are tested.</div><div class="grid two">${card("<h3>League Management</h3><p class='muted'>Manage teams, players, rosters, season settings, and player pool.</p>")}${card("<h3>Game Scores</h3><p class='muted'>Enter and edit official game results.</p>")}${card("<h3>Trade Approvals</h3><p class='muted'>Review and approve or reject GM trade offers.</p>")}${card("<h3>Awards Management</h3><p class='muted'>Select award winners and update the Hall of Fame.</p>")}</div>`:notice("Commissioner-only page. Sign in with the @prod commissioner account to view this area."));
+ if(loggedIn)html=`<div class="split" style="margin-bottom:12px"><span class="pill">Signed in: ${esc(profile?.username)} · ${esc(profile?.role)}</span><button class="btn" onclick="logout()">Sign Out</button></div>`+html;
+ app.innerHTML=html;
 }
-if(current==="Standings")html=header("Standings","Season 1 regular-season rankings.")+card(table(["Rank","Team","GM","Wins","Losses","Win %"],teams.map((t,i)=>[`<b class="rank">${i+1}</b>`,t.name,t.gm,"—","—","—"])))+`<div class="notice">Standings will update after the commissioner enters game results.</div>`;
-if(current==="Schedule"){let games=[];let n=1;for(let r=0;r<2;r++)for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)games.push([n++,teams[i].name,teams[j].name,"TBD","Not played"]);html=header("Schedule","Each team plays every opponent twice · 12 total games.")+card(table(["Game","Home","Away","Date","Result"],games));}
-if(current==="Teams")html=header("Team Profiles","Select a team to view its profile, roster, record, and history.")+`<div class="teamselect">${teams.map(t=>`<button class="${selectedTeam===t.name?"active":""}" onclick="selectedTeam='${t.name}';render()">${t.name}</button>`).join("")}</div>`+(()=>{let t=teams.find(x=>x.name===selectedTeam);return `<div class="grid two"><div class="card">${teamHtml(t)}<div class="section grid"><div><div class="label">Record</div><div class="stat">—</div></div><div><div class="label">Total Karma</div><div class="stat">—</div></div><div><div class="label">Avg. Ranking</div><div class="stat">—</div></div><div><div class="label">GM</div><strong>${t.gm}</strong></div></div></div><div class="card"><h3>Team Activity</h3><p class="muted">Roster, game history, transactions, draft picks, and awards will appear here as the commissioner adds league data.</p></div></div>`})()
-if(current==="Players")html=header("Players","Player directory and individual player profiles.")+card(table(["Player","Team","Total Karma","Avg. Ranking","Games"],[]))+`<div class="notice">The commissioner will add players and update Karma and rankings.</div>`;
-if(current==="MVP Race")html=header("MVP Race","Player rankings calculated using 80% average ranking and 20% total Karma.")+card(table(["Rank","Player","Team","Avg. Ranking","Total Karma","MVP Score"],[]))+`<div class="notice">MVP formula: 80% average ranking + 20% total Karma, normalized to a common scale. Player data has not been entered yet.</div>`;
-if(current==="Stats")html=header("League Stats","Team and player performance leaders.")+`<div class="grid two">${card("<h3>Team Stats</h3>"+table(["Team","Wins","Losses","Total Karma"],[]))}${card("<h3>Player Leaders</h3>"+table(["Player","Team","Karma","Avg. Ranking"],[]))}</div>`;
-if(current==="Awards Center")html=header("Awards Center","Season 1 honors and award tracking.")+card(table(["Award","Winner","Team","Status"],["Most Valuable Player","Best Karma Player","Most Improved Player","Best Draft Pick","Finals MVP","All-EKL First Team","League Champion"].map(a=>[a,"TBD","TBD",'<span class="pill">Pending</span>'])));
-if(current==="Hall of Fame")html=header("Hall of Fame","Past champions and award winners.")+card(`<div class="empty">No league history yet. Season 1 winners will be added here when awards are finalized.</div>`);
-if(current==="Draft Room")html=header("Draft Room","Season 1 · Snake draft · 6 rounds · 2-minute pick timer.")+`<div class="grid two">${card(`<h3>Draft Settings</h3><p class="muted">24 total picks · 4 teams · Snake order</p>${table(["Round 1 Order"],teams.map((t,i)=>[`${i+1}. ${t.gm} — ${t.name}`]))}<p class="muted">Round 2 reverses the order. Future seasons will have 3 rounds.</p>`)}${card(`<h3>Draft Board</h3><div class="empty">Draft has not started yet.<br><br>Player pool will be uploaded by the commissioner.</div><button class="btn" disabled>Draft not started</button>`)}</div><div class="notice">GMs make their own picks when the draft is active. Draft room requires connected accounts and shared database before live drafting.</div>`;
-if(current==="Transactions")html=header("Transactions","League trade activity and roster moves.")+card(table(["Date","Transaction","Teams","Status"],[]))+`<div class="notice">GMs can submit trade offers. Only commissioner @prod can approve or reject trades.</div>`;
-if(current==="Free Agents")html=header("Free Agents","Available players who are not currently on a team.")+card(table(["Player","Position","Karma","Status"],[]))+`<div class="notice">Free-agent signings will appear here when players are added to the league database.</div>`;
-if(current==="Draft Capital")html=header("Draft Capital","Current and future draft picks by team.")+card(table(["Team","Season 1 Picks","Future Drafts"],teams.map(t=>[t.name,"6 picks","3 rounds per season"])));
-if(current==="GM Login")html=header("GM Login","Sign in to access your team dashboard and league tools.")+`<div class="grid two"><div class="card"><h3>GM Sign In</h3><label class="fieldlabel">Username</label><input class="field" id="user" placeholder="@yourusername"><label class="fieldlabel">Password</label><input class="field" id="pass" type="password" placeholder="Password"><button class="btn primary" onclick="login()">Sign In</button><p id="loginmsg" class="muted" style="font-size:12px;margin-top:12px">Account authentication will be enabled when the secure database is connected.</p></div><div class="card"><h3>GM Accounts</h3>${teams.map(t=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)">${teamHtml(t)}</div>`).join("")}<p class="muted">Each GM will have a private login tied to their team.</p></div></div>`;
-if(current==="Commissioner Admin")html=header("Commissioner Admin","League controls reserved for commissioner @prod.")+`<div class="notice">Commissioner-only access. GMs cannot manage the league, approve trades, edit game scores, or manage awards.</div><div class="grid two">${card(`<h3>League Management</h3><p class="muted">Manage teams, players, rosters, season settings, and player pool.</p><button class="btn" disabled>Manage League</button>`)}${card(`<h3>Game Scores</h3><p class="muted">Enter and edit official game results.</p><button class="btn" disabled>Edit Scores</button>`)}${card(`<h3>Trade Approvals</h3><p class="muted">Review and approve or reject GM trade offers.</p><button class="btn" disabled>Review Trades</button>`)}${card(`<h3>Awards Management</h3><p class="muted">Select award winners and update the Hall of Fame.</p><button class="btn" disabled>Manage Awards</button>`)}</div>`;
-app.innerHTML=html;
+async function init(){
+ try{
+  const {data}=await db.auth.getSession();
+  if(data.session?.user){try{await loadProfile(data.session.user);}catch(e){console.warn(e.message);}}
+  await loadData();
+  db.auth.onAuthStateChange(async(_event,session)=>{
+   if(session?.user){try{await loadProfile(session.user);await loadData();}catch(e){console.error(e);}}
+   else{loggedIn=null;profile=null;render();}
+  });
+  db.channel("ekl-live-data")
+   .on("postgres_changes",{event:"*",schema:"public",table:"teams"},loadData)
+   .on("postgres_changes",{event:"*",schema:"public",table:"players"},loadData)
+   .on("postgres_changes",{event:"*",schema:"public",table:"games"},loadData)
+   .on("postgres_changes",{event:"*",schema:"public",table:"draft_picks"},loadData)
+   .on("postgres_changes",{event:"*",schema:"public",table:"transactions"},loadData)
+   .on("postgres_changes",{event:"*",schema:"public",table:"awards"},loadData)
+   .subscribe();
+ }catch(e){
+  app.innerHTML=header("EKL connection issue","The website could not connect to Supabase.")+notice(e.message);
+ }
 }
-function login(){document.getElementById("loginmsg").textContent="Sign-in is a preview only. Secure authentication will be connected before launch."}
-render();
+init();
 </script>
-</body></html>
+</body>
+</html>
