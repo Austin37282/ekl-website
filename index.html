@@ -29,7 +29,7 @@ const pages=["Home","Standings","Schedule","Teams","Players","MVP Race","Stats",
 let current="Home",selectedTeam="Ducks",loggedIn=null;
 const nav=document.getElementById("nav"),app=document.getElementById("app");
 function el(tag,cls,html){let x=document.createElement(tag);if(cls)x.className=cls;if(html!==undefined)x.innerHTML=html;return x}
-function card(html,cls="card"){return el("section",cls,html)}
+function card(html,cls="card"){return `<section class="${cls}">${html}</section>`}
 function teamHtml(t){return `<div class="team"><div class="teamicon">${t.abbr}</div><div><strong>${t.name}</strong><small>${t.gm}</small></div></div>`}
 function table(headers,rows){return `<div class="tablewrap"><table><thead><tr>${headers.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join(""):`<tr><td colspan="${headers.length}" class="empty">No data entered yet</td></tr>`}</tbody></table></div>`}
 function header(title,sub){return `<h2>${title}</h2><p class="sub">${sub}</p>`}
